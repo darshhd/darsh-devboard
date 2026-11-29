@@ -19,7 +19,12 @@ jobs:
         cache-dependency-path: 'frontend/package-lock.json'
         
     - name: Install Node.js dependencies
+      working-directory: frontend
       run: npm ci
+
+    - name: Build
+      working-directory: frontend
+      run: npm run build
 
     - name: Run linters
       run: npm run lint

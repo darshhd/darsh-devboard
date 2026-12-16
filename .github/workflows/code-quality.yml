@@ -22,12 +22,15 @@ jobs:
         
     - name: Install Node.js dependencies
       run: npm ci
+      working-directory: frontend
 
     - name: Build
       run: npm run build
+      working-directory: frontend
 
     - name: Run linters
       run: npm run lint
+      working-directory: frontend
 
     - name: Set up go
       uses: actions/setup-go@v7
@@ -39,6 +42,8 @@ jobs:
 
     - name: Run go formatter
       run: go fmt
+      working-directory: backend
 
     - name: Run go vet
       run: go vet
+      working-directory: backend

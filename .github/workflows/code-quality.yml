@@ -1,0 +1,44 @@
+# to do sast for my code
+
+name: Code Quality
+
+on:
+  workflow_call:
+
+jobs:
+  
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: '20'
+        cache: npm
+        cache-dependency-path: 'frontend/package-lock.json'
+        
+    - name: Install Node.js dependencies
+      run: npm ci
+
+    - name: Build
+      run: npm run build
+
+    - name: Run linters
+      run: npm run lint
+
+    - name: Set up go
+      uses: actions/setup-go@v7
+      with:
+        go-version: '1.23'
+        cache: true
+        check-latest: false
+        cache-dependency-path: 'backend/go.sum'
+
+    - name: Run go formatter
+      run: go fmt
+
+    - name: Run go vet
+      run: go vet

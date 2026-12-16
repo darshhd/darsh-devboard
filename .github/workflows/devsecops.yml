@@ -1,0 +1,14 @@
+# to run end to end devsecops pipeline
+
+name: Devsecops
+
+on:
+  push: 
+    branches: [advanced]
+
+jobs:
+  
+  # code scan with shift left
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
+

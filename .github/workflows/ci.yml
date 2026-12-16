@@ -8,9 +8,9 @@ jobs:
   frontend:
     runs-on: ubuntu-latest
   
-    defaults:
-      run:
-        working-directory: frontend
+    # defaults:
+    #   run:
+    #     working-directory: frontend
 
     steps:
     
@@ -35,9 +35,9 @@ jobs:
   backend:
       runs-on: ubuntu-latest
 
-      defaults:
-        run:
-          working-directory: backend
+      # defaults:
+      #   run:
+      #     working-directory: backend
 
       steps:
       - name: Run go test'

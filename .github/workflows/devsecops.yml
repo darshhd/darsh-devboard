@@ -1,4 +1,4 @@
-# to run end to end devsecops pipeline
+# Goal: to run end to end devsecops pipeline
 
 name: Devsecops
 
@@ -12,6 +12,10 @@ jobs:
   code-quality:
     uses: ./.github/workflows/code-quality.yml
 
-  # scanning secrets
+  # scanning secrets 
   secret-scanning:
     uses: ./.github/workflows/secret-scanning.yml
+
+  # dependency audit
+  dependency-scanning:
+    uses: ./.github/workflows/dependency-scanning.yml

@@ -36,4 +36,4 @@ jobs:
       with:
         go-version-input: 1.22
         go-package: ./...
-        working-directory: frontend
+        working-directory: backend

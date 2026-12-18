@@ -36,12 +36,13 @@ jobs:
       continue-on-error: true
       with:
         go-version-input: '1.26'
-        go-package: ./... > govulncheck-report.txt
+        go-package: ./... > dependency-report.txt
         work-dir: backend
         
     - name: Upload artifacts
+      if: always()               # Ensure report upload even if the job fails
       uses: upload-artifact@v7
       with:
         name: dependency-scan-report
-        path: ./govulncheck-report.txt
+        path: reports/dependency-report.txt
         retention-days: 5

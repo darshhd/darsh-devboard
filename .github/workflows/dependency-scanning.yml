@@ -41,7 +41,7 @@ jobs:
         
     - name: Upload artifacts
       if: always()               # Ensure report upload even if the job fails
-      uses: upload-artifact@v7
+      uses: actions/upload-artifact@v7
       with:
         name: dependency-scan-report
         path: reports/dependency-report.txt

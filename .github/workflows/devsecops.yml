@@ -19,3 +19,7 @@ jobs:
   # dependency audit
   dependency-scanning:
     uses: ./.github/workflows/dependency-scanning.yml
+
+  # docker-scan
+  docker-scans:
+    uses: ./.github/workflows/docker-scans.yml

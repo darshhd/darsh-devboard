@@ -56,3 +56,5 @@ jobs:
           file: './backend/Dockerfile'
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-backend:latest
+
+      

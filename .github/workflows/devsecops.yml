@@ -23,3 +23,4 @@ jobs:
   # docker-scan
   docker-scans:
     uses: ./.github/workflows/docker-scans.yml
+    secrets: inherit             # As a security measure secrets are never passed from one pipeline to another, therefore use this to overcome it

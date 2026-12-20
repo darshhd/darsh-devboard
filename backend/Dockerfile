@@ -12,6 +12,9 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -o devboard-backend .
 
+
+
+
 # Run as a non-root user.
 RUN adduser -D -u 10001 app && chown -R app:app /app
 USER app
